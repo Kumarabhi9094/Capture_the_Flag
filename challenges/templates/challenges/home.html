@@ -1,0 +1,23 @@
+{% extends "challenges/base.html" %}
+
+{% block content %}
+    <h2>Active Challenges</h2>
+    {% if challenges %}
+        <ul class="challenge-list">
+            {% for challenge in challenges %}
+                <li>
+                    <h3>{{ challenge.title }}</h3>
+                    <p><strong>Category:</strong> {{ challenge.category.name }}</p>
+                    <p><strong>Points:</strong> {{ challenge.points }}</p>
+                    <p>{{ challenge.description|truncatewords:20 }}</p>
+                    <a href="{% url 'challenge-detail' challenge.id %}">Solve challenge</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="empty-state">
+            <p>No challenges are published yet. Add some in the Django admin to see them here.</p>
+            <p><a href="/admin/">Go to admin panel</a></p>
+        </div>
+    {% endif %}
+{% endblock %}

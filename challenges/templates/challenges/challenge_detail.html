@@ -1,0 +1,15 @@
+{% extends "challenges/base.html" %}
+
+{% block content %}
+    <h2>{{ challenge.title }}</h2>
+    <p><strong>Category:</strong> {{ challenge.category.name }}</p>
+    <p><strong>Points:</strong> {{ challenge.points }}</p>
+    <p>{{ challenge.description }}</p>
+
+    <h3>Submit your flag</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit Flag</button>
+    </form>
+{% endblock %}

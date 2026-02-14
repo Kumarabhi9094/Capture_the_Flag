@@ -1,0 +1,14 @@
+{% extends "challenges/base.html" %}
+
+{% block content %}
+    <h2>Scoreboard</h2>
+    {% if top_teams %}
+        <ol>
+            {% for team in top_teams %}
+                <li>{{ team.team_name }} — {{ team.total_points }} points</li>
+            {% endfor %}
+        </ol>
+    {% else %}
+        <p>No correct submissions yet.</p>
+    {% endif %}
+{% endblock %}
